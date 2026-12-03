@@ -1,3 +1,4 @@
+
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -19,6 +20,16 @@ def test_monitoring(mock_get_monitoring_data):
             }
         ],
         "rds": [],
+        "cloudwatch_alarms": [
+            {
+                "name": "EC2-CPU-High",
+                "state": "ALARM",
+                "description": "High CPU utilization",
+                "metric_name": "CPUUtilization",
+                "namespace": "AWS/EC2",
+                "state_reason": "Threshold exceeded",
+            }
+        ],
     }
 
     response = client.get("/api/v1/monitoring")
@@ -33,6 +44,16 @@ def test_monitoring(mock_get_monitoring_data):
             }
         ],
         "rds": [],
+        "cloudwatch_alarms": [
+            {
+                "name": "EC2-CPU-High",
+                "state": "ALARM",
+                "description": "High CPU utilization",
+                "metric_name": "CPUUtilization",
+                "namespace": "AWS/EC2",
+                "state_reason": "Threshold exceeded",
+            }
+        ],
     }
 
     mock_get_monitoring_data.assert_called_once()

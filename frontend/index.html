@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,6 +6,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>CloudOps Dashboard</title>
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='32' y='45' font-size='42' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%2338bdf8'%3EC%3C/text%3E%3C/svg%3E"
+    >
 
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -29,42 +36,42 @@
 
                 <p class="nav-title">MAIN</p>
 
-                <a href="#" class="nav-item active">
+                <a href="#" class="nav-item active" data-target="#dashboardSection">
                     <span class="nav-icon">▦</span>
                     <span>Dashboard</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="#" class="nav-item" data-target="#ec2ResourceCard">
                     <span class="nav-icon">▣</span>
                     <span>EC2 Instances</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="#" class="nav-item" data-target="#s3ResourceCard">
                     <span class="nav-icon">◈</span>
                     <span>S3 Storage</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="#" class="nav-item" data-target="#rdsResourceCard">
                     <span class="nav-icon">◉</span>
                     <span>RDS Databases</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="#" class="nav-item" data-target="#lambdaResourceCard">
                     <span class="nav-icon">λ</span>
                     <span>Lambda</span>
                 </a>
 
                 <p class="nav-title">MONITORING</p>
 
-                <a href="#" class="nav-item">
+                <a href="#" class="nav-item" data-target="#alertsPanel">
                     <span class="nav-icon">⌁</span>
                     <span>CloudWatch</span>
                 </a>
 
-                <a href="#" class="nav-item">
+                <a href="#" class="nav-item" data-target="#alertsPanel">
                     <span class="nav-icon">!</span>
                     <span>Alerts</span>
-                    <span class="alert-count">3</span>
+                    <span class="alert-count" hidden>0</span>
                 </a>
 
                 <p class="nav-title">SYSTEM</p>
@@ -125,7 +132,7 @@
 
 
             <!-- Dashboard Content -->
-            <section class="dashboard-content">
+            <section class="dashboard-content" id="dashboardSection">
 
                 <div class="welcome-section">
 
@@ -142,91 +149,99 @@
                         ↻ Refresh
                     </button>
 
+                    <span class="last-updated">
+                        Last updated: —
+                    </span>
+
                 </div>
 
 
                 <!-- Resource Cards -->
                 <div class="resource-grid">
 
-                    <article class="resource-card">
+                    <!-- EC2 Card -->
+                    <article class="resource-card" id="ec2ResourceCard">
 
                         <div class="card-top">
                             <div class="resource-icon ec2-icon">
                                 EC2
                             </div>
 
-                            <span class="health-badge healthy">
-                                Healthy
+                            <span class="health-badge warning" id="ec2Health">
+                                Loading...
                             </span>
                         </div>
 
-                        <div class="resource-value">12</div>
+                        <div class="resource-value" id="ec2Count">—</div>
 
                         <div class="resource-name">
                             EC2 Instances
                         </div>
 
                         <div class="resource-meta">
-                            <span>10 Running</span>
-                            <span>2 Stopped</span>
+                            <span id="ec2Running">Running: —</span>
+                            <span id="ec2Stopped">Stopped: —</span>
                         </div>
 
                     </article>
 
 
-                    <article class="resource-card">
+                    <!-- S3 Card -->
+                    <article class="resource-card" id="s3ResourceCard">
 
                         <div class="card-top">
                             <div class="resource-icon s3-icon">
                                 S3
                             </div>
 
-                            <span class="health-badge healthy">
-                                Healthy
+                            <span class="health-badge warning" id="s3Health">
+                                Loading...
                             </span>
                         </div>
 
-                        <div class="resource-value">24</div>
+                        <div class="resource-value" id="s3Count">—</div>
 
                         <div class="resource-name">
                             S3 Buckets
                         </div>
 
                         <div class="resource-meta">
-                            <span>24 Active</span>
-                            <span>0 Errors</span>
+                            <span id="s3Inventory">Bucket inventory</span>
+                            <span id="s3Status">Loading...</span>
                         </div>
 
                     </article>
 
 
-                    <article class="resource-card">
+                    <!-- RDS Card -->
+                    <article class="resource-card" id="rdsResourceCard">
 
                         <div class="card-top">
                             <div class="resource-icon rds-icon">
                                 RDS
                             </div>
 
-                            <span class="health-badge healthy">
-                                Healthy
+                            <span class="health-badge warning" id="rdsHealth">
+                                Loading...
                             </span>
                         </div>
 
-                        <div class="resource-value">6</div>
+                        <div class="resource-value" id="rdsCount">—</div>
 
                         <div class="resource-name">
                             RDS Databases
                         </div>
 
                         <div class="resource-meta">
-                            <span>6 Available</span>
-                            <span>0 Issues</span>
+                            <span id="rdsAvailable">Available: —</span>
+                            <span id="rdsOther">Other states: —</span>
                         </div>
 
                     </article>
 
 
-                    <article class="resource-card">
+                    <!-- Lambda Card -->
+                    <article class="resource-card" id="lambdaResourceCard">
 
                         <div class="card-top">
                             <div class="resource-icon lambda-icon">
@@ -234,19 +249,19 @@
                             </div>
 
                             <span class="health-badge warning">
-                                Monitor
+                                Not connected
                             </span>
                         </div>
 
-                        <div class="resource-value">18</div>
+                        <div class="resource-value">—</div>
 
                         <div class="resource-name">
                             Lambda Functions
                         </div>
 
                         <div class="resource-meta">
-                            <span>18 Active</span>
-                            <span>2 Warnings</span>
+                            <span>API integration</span>
+                            <span>Not available</span>
                         </div>
 
                     </article>
@@ -257,6 +272,7 @@
                 <!-- Monitoring Section -->
                 <div class="content-grid">
 
+                    <!-- Performance Panel -->
                     <section class="panel performance-panel">
 
                         <div class="panel-header">
@@ -265,59 +281,16 @@
                                 <h3>Resource Performance</h3>
 
                                 <p>
-                                    CPU utilization across monitored resources
+                                    CloudWatch performance metrics integration is not yet available.
                                 </p>
                             </div>
 
-                            <select id="timeRange">
-                                <option>Last 24 hours</option>
-                                <option>Last 7 days</option>
-                                <option>Last 30 days</option>
-                            </select>
-
                         </div>
 
-                        <div class="chart-container">
-
-                            <div class="chart-placeholder">
-
-                                <div class="chart-grid-lines"></div>
-
-                                <div class="chart-line">
-                                    <span></span>
-                                </div>
-
-                                <div class="chart-labels">
-                                    <span>00:00</span>
-                                    <span>04:00</span>
-                                    <span>08:00</span>
-                                    <span>12:00</span>
-                                    <span>16:00</span>
-                                    <span>20:00</span>
-                                    <span>24:00</span>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <div class="chart-legend">
-
-                            <span>
-                                <i class="legend-dot ec2-dot"></i>
-                                EC2
-                            </span>
-
-                            <span>
-                                <i class="legend-dot rds-dot"></i>
-                                RDS
-                            </span>
-
-                            <span>
-                                <i class="legend-dot lambda-dot"></i>
-                                Lambda
-                            </span>
-
+                        <div class="empty-state">
+                            <p>
+                                Performance metrics are not yet integrated with CloudWatch.
+                            </p>
                         </div>
 
                     </section>
@@ -340,6 +313,7 @@
 
                         <div class="status-list">
 
+                            <!-- EC2 Status -->
                             <div class="status-row">
 
                                 <div class="status-service">
@@ -347,17 +321,18 @@
 
                                     <div>
                                         <strong>EC2</strong>
-                                        <span>12 instances</span>
+                                        <span id="ec2SystemCount">Loading...</span>
                                     </div>
                                 </div>
 
-                                <span class="service-status operational">
-                                    Operational
+                                <span class="service-status" id="ec2SystemStatus">
+                                    Loading...
                                 </span>
 
                             </div>
 
 
+                            <!-- S3 Status -->
                             <div class="status-row">
 
                                 <div class="status-service">
@@ -365,17 +340,18 @@
 
                                     <div>
                                         <strong>S3</strong>
-                                        <span>24 buckets</span>
+                                        <span id="s3SystemCount">Loading...</span>
                                     </div>
                                 </div>
 
-                                <span class="service-status operational">
-                                    Operational
+                                <span class="service-status" id="s3SystemStatus">
+                                    Loading...
                                 </span>
 
                             </div>
 
 
+                            <!-- RDS Status -->
                             <div class="status-row">
 
                                 <div class="status-service">
@@ -383,17 +359,18 @@
 
                                     <div>
                                         <strong>RDS</strong>
-                                        <span>6 databases</span>
+                                        <span id="rdsSystemCount">Loading...</span>
                                     </div>
                                 </div>
 
-                                <span class="service-status operational">
-                                    Operational
+                                <span class="service-status" id="rdsSystemStatus">
+                                    Loading...
                                 </span>
 
                             </div>
 
 
+                            <!-- Lambda Status -->
                             <div class="status-row">
 
                                 <div class="status-service">
@@ -401,12 +378,12 @@
 
                                     <div>
                                         <strong>Lambda</strong>
-                                        <span>18 functions</span>
+                                        <span>API not connected</span>
                                     </div>
                                 </div>
 
                                 <span class="service-status warning-status">
-                                    Warning
+                                    Not connected
                                 </span>
 
                             </div>
@@ -419,7 +396,7 @@
 
 
                 <!-- Alerts -->
-                <section class="panel alerts-panel">
+                <section class="panel alerts-panel" id="alertsPanel">
 
                     <div class="panel-header">
 
@@ -438,74 +415,13 @@
                     </div>
 
 
-                    <div class="alerts-list">
+                    <!-- Dynamic CloudWatch Alerts -->
+                    <div class="alerts-list" id="alertsList" aria-live="polite">
 
-                        <div class="alert-row">
-
-                            <div class="alert-indicator critical"></div>
-
-                            <div class="alert-content">
-
-                                <strong>
-                                    High CPU utilization detected
-                                </strong>
-
-                                <span>
-                                    EC2 instance i-0abc1234 · CPU reached 91%
-                                </span>
-
-                            </div>
-
-                            <span class="alert-time">
-                                8 min ago
-                            </span>
-
-                        </div>
-
-
-                        <div class="alert-row">
-
-                            <div class="alert-indicator warning-indicator"></div>
-
-                            <div class="alert-content">
-
-                                <strong>
-                                    Lambda execution duration increased
-                                </strong>
-
-                                <span>
-                                    payment-processing · 3.8 seconds average
-                                </span>
-
-                            </div>
-
-                            <span class="alert-time">
-                                24 min ago
-                            </span>
-
-                        </div>
-
-
-                        <div class="alert-row">
-
-                            <div class="alert-indicator info-indicator"></div>
-
-                            <div class="alert-content">
-
-                                <strong>
-                                    S3 lifecycle policy updated
-                                </strong>
-
-                                <span>
-                                    Production-data bucket configuration changed
-                                </span>
-
-                            </div>
-
-                            <span class="alert-time">
-                                1 hr ago
-                            </span>
-
+                        <div class="empty-state">
+                            <p>
+                                CloudWatch alarm data will appear here when available.
+                            </p>
                         </div>
 
                     </div>

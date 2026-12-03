@@ -81,3 +81,54 @@ def get_rds_instances():
         )
 
     return instances
+
+
+def get_cloudwatch_client():
+    return boto3.client("cloudwatch", region_name=AWS_REGION)
+
+
+
+def get_cloudwatch_alarms():
+    cloudwatch = get_cloudwatch_client()
+
+    alarms = []
+    next_token = None
+
+    while True:
+        if next_token:
+            response = cloudwatch.describe_alarms(
+                NextToken=next_token
+            )
+        else:
+            response = cloudwatch.describe_alarms()
+
+        for alarm in response.get("MetricAlarms", []):
+            alarms.append(
+                {
+                    "name": alarm.get("AlarmName"),
+                    "state": alarm.get("StateValue"),
+                    "description": alarm.get("AlarmDescription"),
+                    "metric_name": alarm.get("MetricName"),
+                    "namespace": alarm.get("Namespace"),
+                    "state_reason": alarm.get("StateReason"),
+                }
+            )
+
+        for alarm in response.get("CompositeAlarms", []):
+            alarms.append(
+                {
+                    "name": alarm.get("AlarmName"),
+                    "state": alarm.get("StateValue"),
+                    "description": alarm.get("AlarmDescription"),
+                    "metric_name": None,
+                    "namespace": None,
+                    "state_reason": alarm.get("StateReason"),
+                }
+            )
+
+        next_token = response.get("NextToken")
+
+        if not next_token:
+            break
+
+    return alarms

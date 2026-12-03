@@ -1,4 +1,5 @@
 from unittest.mock import MagicMock, call, patch
+from datetime import datetime, timezone
 
 import pytest
 
@@ -1059,3 +1060,103 @@ def test_s3_resources_initialization_error(mock_resource_service):
         "status": "error",
         "message": "Unable to retrieve S3 resources",
     }
+
+@patch("backend.app.services.resource_service.boto3.client")
+def test_get_ec2_instances(mock_boto_client):
+    mock_ec2 = MagicMock()
+    mock_rds = MagicMock()
+    mock_s3 = MagicMock()
+
+    mock_boto_client.side_effect = [mock_ec2, mock_rds, mock_s3]
+
+    mock_ec2.describe_instances.return_value = {
+        "Reservations": [
+            {
+                "Instances": [
+                    {
+                        "InstanceId": "i-1234567890abcdef0",
+                        "InstanceType": "t3.micro",
+                        "State": {"Name": "running"},
+                        "PrivateIpAddress": "10.0.0.10",
+                        "PublicIpAddress": "54.1.2.3",
+                    }
+                ]
+            }
+        ]
+    }
+
+    service = ResourceService()
+
+    assert service.get_ec2_instances() == [
+        {
+            "instance_id": "i-1234567890abcdef0",
+            "instance_type": "t3.micro",
+            "state": "running",
+            "private_ip": "10.0.0.10",
+            "public_ip": "54.1.2.3",
+        }
+    ]
+
+
+@patch("backend.app.services.resource_service.boto3.client")
+def test_get_rds_instances(mock_boto_client):
+    mock_ec2 = MagicMock()
+    mock_rds = MagicMock()
+    mock_s3 = MagicMock()
+
+    mock_boto_client.side_effect = [mock_ec2, mock_rds, mock_s3]
+
+    mock_rds.describe_db_instances.return_value = {
+        "DBInstances": [
+            {
+                "DBInstanceIdentifier": "cloudops-db",
+                "Engine": "postgres",
+                "DBInstanceStatus": "available",
+                "DBInstanceClass": "db.t3.micro",
+                "Endpoint": {"Address": "cloudops-db.example.amazonaws.com"},
+            }
+        ]
+    }
+
+    service = ResourceService()
+
+    assert service.get_rds_instances() == [
+        {
+            "db_instance_identifier": "cloudops-db",
+            "engine": "postgres",
+            "status": "available",
+            "instance_class": "db.t3.micro",
+            "endpoint": "cloudops-db.example.amazonaws.com",
+        }
+    ]
+
+
+@patch("backend.app.services.resource_service.boto3.client")
+def test_get_s3_buckets(mock_boto_client):
+    mock_ec2 = MagicMock()
+    mock_rds = MagicMock()
+    mock_s3 = MagicMock()
+
+    mock_boto_client.side_effect = [mock_ec2, mock_rds, mock_s3]
+
+    creation_date = datetime(
+    2026, 11, 19, 10, 0, 0, tzinfo=timezone.utc
+)
+
+    mock_s3.list_buckets.return_value = {
+        "Buckets": [
+            {
+                "Name": "cloudops-dashboard-test",
+                "CreationDate": creation_date,
+            }
+        ]
+    }
+
+    service = ResourceService()
+
+    assert service.get_s3_buckets() == [
+        {
+            "name": "cloudops-dashboard-test",
+            "creation_date": creation_date,
+        }
+    ]

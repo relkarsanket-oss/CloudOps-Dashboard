@@ -1,3 +1,4 @@
+
 /* =========================================
    CloudOps Dashboard - Global Styles
    ========================================= */
@@ -135,18 +136,19 @@ button {
     color: #60a5fa;
 }
 
-/* Navigation */
+/* =========================================
+   Navigation
+   ========================================= */
 
-.nav-menu {
-    list-style: none;
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
     padding: 20px 12px;
 }
 
-.nav-menu li {
-    margin-bottom: 5px;
-}
-
-.nav-menu a {
+.navigation .nav-item {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -156,6 +158,7 @@ button {
     border-radius: var(--radius-sm);
 
     color: #9ca3af;
+    text-decoration: none;
 
     font-size: 14px;
     font-weight: 500;
@@ -165,14 +168,45 @@ button {
         color 0.2s ease;
 }
 
-.nav-menu a:hover {
+.navigation .nav-item:hover {
     background: var(--bg-sidebar-hover);
     color: #ffffff;
 }
 
-.nav-menu a.active {
+.navigation .nav-item.active {
     background: var(--primary);
     color: #ffffff;
+}
+
+.navigation .nav-title {
+    margin: 18px 14px 6px;
+
+    color: #6b7280;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.navigation .alert-count {
+    margin-left: auto;
+
+    min-width: 20px;
+    padding: 2px 6px;
+
+    border-radius: 10px;
+
+    background: #dc2626;
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.navigation .alert-count[hidden],
+.notification-dot[hidden] {
+    display: none;
 }
 
 .nav-icon {
@@ -181,7 +215,9 @@ button {
     font-size: 16px;
 }
 
-/* Sidebar footer */
+/* =========================================
+   Sidebar Footer
+   ========================================= */
 
 .sidebar-footer {
     margin-top: auto;
@@ -256,6 +292,48 @@ button {
     gap: 20px;
 }
 
+/* =========================================
+   Notification Button
+   ========================================= */
+
+.icon-button {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 8px;
+
+    background: transparent;
+    color: inherit;
+
+    font-size: 18px;
+}
+
+.icon-button:hover {
+    background: var(--bg-sidebar-hover);
+}
+
+.notification-dot {
+    position: absolute;
+
+    top: 5px;
+    right: 5px;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #ef4444;
+}
+
+/* Existing Notification Button Compatibility */
+
 .notification-btn {
     width: 38px;
     height: 38px;
@@ -274,6 +352,8 @@ button {
 .notification-btn:hover {
     background: #e5e7eb;
 }
+
+/* User Profile */
 
 .user-profile {
     display: flex;
@@ -321,7 +401,7 @@ button {
     padding: 30px;
 }
 
-/* Welcome section */
+/* Welcome Section */
 
 .welcome-section {
     display: flex;
@@ -418,6 +498,16 @@ button {
     margin-bottom: 18px;
 }
 
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 18px;
+}
+
 .resource-title {
     display: flex;
     align-items: center;
@@ -455,6 +545,33 @@ button {
     padding: 4px 8px;
 
     border-radius: 20px;
+}
+
+/* Resource Health Badges */
+
+.health-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 8px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.health-badge.healthy {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.health-badge.warning {
+    background: #fef3c7;
+    color: #92400e;
 }
 
 .status-dot {
@@ -501,6 +618,21 @@ button {
 
 .resource-label {
     font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.resource-name {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.resource-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+
+    font-size: 11px;
     color: var(--text-secondary);
 }
 
@@ -589,7 +721,7 @@ button {
     font-size: 13px;
 }
 
-/* Time selector */
+/* Time Selector */
 
 .time-selector {
     padding: 7px 10px;
@@ -620,6 +752,85 @@ button {
     flex-direction: column;
     gap: 14px;
 }
+
+/* System Status Rows */
+
+.status-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.status-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.status-service {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 13px;
+}
+
+.status-service > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.status-service strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-service > div span {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.service-icon {
+    width: 36px;
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #eff6ff;
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.service-status {
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.service-status.operational {
+    color: var(--success);
+}
+
+.service-status.warning-status {
+    color: var(--warning);
+}
+
+/* Existing Status Indicators */
 
 .status-item {
     display: flex;
@@ -746,6 +957,70 @@ button {
 }
 
 /* =========================================
+   Dashboard Alert Panel
+   ========================================= */
+
+.alerts-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.alert-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid var(--border-color);
+}
+
+.alert-row:last-child {
+    border-bottom: none;
+}
+
+.alert-indicator {
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+.alert-indicator.critical {
+    background: var(--danger);
+}
+
+.alert-indicator.warning-indicator {
+    background: var(--warning);
+}
+
+.alert-indicator.info-indicator {
+    background: var(--info);
+}
+
+/* CloudWatch Alert Content */
+
+.alert-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.alert-content strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.alert-content span {
+    color: var(--text-secondary);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
    Empty State
    ========================================= */
 
@@ -840,13 +1115,18 @@ button {
         gap: 8px;
     }
 
-    .notification-btn {
+    .notification-btn,
+    .icon-button {
         width: 34px;
         height: 34px;
     }
 
     .resource-card {
         padding: 17px;
+    }
+
+    .resource-meta {
+        flex-wrap: wrap;
     }
 }
 
