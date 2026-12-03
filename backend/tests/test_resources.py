@@ -207,7 +207,8 @@ def test_ec2_resources_error(mock_resource_service):
 
     assert response.status_code == 500
     assert response.json() == {
-        "detail": "Unable to retrieve EC2 resources",
+        "status": "error",
+        "message": "Unable to retrieve EC2 resources",
     }
 
     mock_service.get_ec2_instances.assert_called_once()
@@ -1032,7 +1033,8 @@ def test_ec2_resources_initialization_error(mock_resource_service):
 
     assert response.status_code == 500
     assert response.json() == {
-        "detail": "Unable to retrieve EC2 resources",
+        "status": "error",
+        "message": "Unable to retrieve EC2 resources",
     }
 
 

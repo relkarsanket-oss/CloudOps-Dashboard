@@ -71,9 +71,12 @@ def ec2_resources():
             "resources": service.get_ec2_instances()
         }
     except (RuntimeError, BotoCoreError):
-        raise HTTPException(
+        return JSONResponse(
             status_code=500,
-            detail="Unable to retrieve EC2 resources",
+            content={
+                "status": "error",
+                "message": "Unable to retrieve EC2 resources",
+            },
         )
 
 
