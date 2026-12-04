@@ -1,6 +1,6 @@
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import JSONResponse
-from botocore.exceptions import BotoCoreError
+from botocore.exceptions import BotoCoreError, ClientError
 
 from backend.app.models.monitoring import MonitoringData, MonitoringError
 from backend.app.models.resources import ResourceError, ResourceResponse
@@ -31,15 +31,24 @@ def api_status():
 
 @api_v1_router.get("/aws/status", tags=["AWS"])
 def aws_status():
-    sts_client = get_sts_client()
-    identity = sts_client.get_caller_identity()
+    try:
+        sts_client = get_sts_client()
+        identity = sts_client.get_caller_identity()
 
-    return {
-        "service": "AWS",
-        "status": "connected",
-        "account_id": identity["Account"],
-        "arn": identity["Arn"],
-    }
+        return {
+            "service": "AWS",
+            "status": "connected",
+            "account_id": identity["Account"],
+            "arn": identity["Arn"],
+        }
+    except (BotoCoreError, ClientError, RuntimeError):
+        return JSONResponse(
+            status_code=500,
+            content={
+                "status": "error",
+                "message": "Unable to connect to AWS",
+            },
+        )
 
 
 @api_v1_router.get(
