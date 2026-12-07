@@ -1,0 +1,15 @@
+
+services:
+  backend:
+    image: cloudops-dashboard-backend:1.0
+    container_name: cloudops-backend
+    ports:
+      - "8000:8000"
+    environment:
+      AWS_DEFAULT_REGION: ap-south-1
+      AWS_REGION: ap-south-1
+      AWS_PROFILE: cloudops-dashboard
+    volumes:
+      - "${USERPROFILE}/.aws/config:/root/.aws/config:ro"
+      - "${USERPROFILE}/.aws/sso/cache:/root/.aws/sso/cache:rw"
+    restart: unless-stopped

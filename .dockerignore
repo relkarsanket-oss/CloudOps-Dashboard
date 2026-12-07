@@ -1,0 +1,64 @@
+
+# Git
+.git/
+.gitignore
+
+# Python virtual environments
+venv/
+.venv/
+env/
+**/venv/
+**/.venv/
+**/env/
+
+# Python cache and compiled files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.aws/
+**/.aws/
+AWS.txt
+**/AWS.txt
+*.pem
+*.key
+*.crt
+credentials.json
+
+# Testing artifacts
+.pytest_cache/
+**/.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+logs/
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Terraform state and local data
+.terraform/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Python build artifacts
+build/
+dist/
+*.egg-info/
