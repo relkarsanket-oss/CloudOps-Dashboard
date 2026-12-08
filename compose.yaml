@@ -1,6 +1,8 @@
 
 services:
   backend:
+    build:
+      context: .
     image: cloudops-dashboard-backend:1.0
     container_name: cloudops-backend
     ports:
@@ -9,7 +11,10 @@ services:
       AWS_DEFAULT_REGION: ap-south-1
       AWS_REGION: ap-south-1
       AWS_PROFILE: cloudops-dashboard
+      AWS_CONFIG_FILE: /root/.aws/config
+      AWS_EC2_METADATA_DISABLED: "true"
     volumes:
-      - "${USERPROFILE}/.aws/config:/root/.aws/config:ro"
-      - "${USERPROFILE}/.aws/sso/cache:/root/.aws/sso/cache:rw"
+      - ./.docker/.aws:/root/.aws:ro
+      - ./.docker/.aws/sso/cache:/root/.aws/sso/cache:rw
+      - ./.docker/.aws/cli/cache:/root/.aws/cli/cache:rw
     restart: unless-stopped

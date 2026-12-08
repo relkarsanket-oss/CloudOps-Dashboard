@@ -62,3 +62,6 @@ crash.*.log
 build/
 dist/
 *.egg-info/
+
+# Exclude project-local AWS configuration and authentication
+.docker/.aws/

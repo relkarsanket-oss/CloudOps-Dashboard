@@ -56,3 +56,10 @@ node_modules/
 *.crt
 credentials.json
 AWS.txt
+
+# AWS configuration and credentials
+.aws/
+**/.aws/
+
+# Project-local AWS configuration and authentication
+.docker/.aws/
