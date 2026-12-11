@@ -1,0 +1,198 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudops-backend
+  namespace: cloudops-dashboard
+  labels:
+    app: cloudops-backend
+
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+
+  selector:
+    matchLabels:
+      app: cloudops-backend
+
+  template:
+    metadata:
+      labels:
+        app: cloudops-backend
+
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 30
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+
+      initContainers:
+        - name: initialize-aws-files
+          image: cloudops-dashboard-backend:1.0
+          imagePullPolicy: Never
+
+          command:
+            - python
+            - -c
+
+          args:
+            - |
+              import os
+              import shutil
+              from pathlib import Path
+
+              work = Path("/work")
+              cache = work / "sso" / "cache"
+              cli_cache = work / "cli" / "cache"
+
+              cache.mkdir(parents=True, exist_ok=True)
+              cli_cache.mkdir(parents=True, exist_ok=True)
+
+              shutil.copyfile(
+                  "/seed-config/config",
+                  str(work / "config")
+              )
+
+              for source in Path("/seed-cache").iterdir():
+                  if source.is_file():
+                      shutil.copyfile(
+                          source,
+                          str(cache / source.name)
+                      )
+
+              os.chmod(work / "config", 0o600)
+              os.chmod(work / "sso", 0o700)
+              os.chmod(cache, 0o700)
+              os.chmod(work / "cli", 0o700)
+              os.chmod(cli_cache, 0o700)
+
+              for item in cache.iterdir():
+                  os.chmod(item, 0o600)
+
+              print("AWS configuration and SSO cache initialized.")
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+
+          volumeMounts:
+            - name: aws-work
+              mountPath: /work
+
+            - name: aws-config-source
+              mountPath: /seed-config
+              readOnly: true
+
+            - name: aws-sso-source
+              mountPath: /seed-cache
+              readOnly: true
+
+            - name: tmp
+              mountPath: /tmp
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+
+      containers:
+        - name: backend
+          image: cloudops-dashboard-backend:1.0
+          imagePullPolicy: Never
+
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+
+          env:
+            - name: HOME
+              value: /home/app
+
+            - name: AWS_PROFILE
+              value: cloudops-dashboard
+
+            - name: AWS_REGION
+              value: ap-south-1
+
+            - name: AWS_DEFAULT_REGION
+              value: ap-south-1
+
+            - name: AWS_CONFIG_FILE
+              value: /home/app/.aws/config
+
+            - name: AWS_EC2_METADATA_DISABLED
+              value: "true"
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 30
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 5
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          volumeMounts:
+            - name: aws-work
+              mountPath: /home/app/.aws
+
+            - name: tmp
+              mountPath: /tmp
+
+      volumes:
+        - name: aws-work
+          emptyDir: {}
+
+        - name: tmp
+          emptyDir: {}
+
+        - name: aws-config-source
+          configMap:
+            name: aws-config
+            defaultMode: 0440
+
+        - name: aws-sso-source
+          secret:
+            secretName: aws-sso-cache
+            defaultMode: 0440

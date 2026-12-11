@@ -63,3 +63,9 @@ AWS.txt
 
 # Project-local AWS configuration and authentication
 .docker/.aws/
+
+# Local Docker image archive (preserve locally, exclude from Git)
+/.docker/cloudops-dashboard-backend.tar
+
+# Local Kubernetes AWS configuration
+/kubernetes/configmap.local.yaml

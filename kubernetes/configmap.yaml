@@ -1,0 +1,19 @@
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: aws-config
+  namespace: cloudops-dashboard
+data:
+  config: |
+    [profile cloudops-dashboard]
+    sso_session = cloudops-dashboard
+    sso_account_id = YOUR_AWS_ACCOUNT_ID
+    sso_role_name = YOUR_AWS_SSO_ROLE_NAME
+    region = ap-south-1
+    output = json
+
+    [sso-session cloudops-dashboard]
+    sso_start_url = YOUR_AWS_SSO_START_URL
+    sso_region = ap-south-1
+    sso_registration_scopes = sso:account:access
