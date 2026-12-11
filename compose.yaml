@@ -5,16 +5,25 @@ services:
       context: .
     image: cloudops-dashboard-backend:1.0
     container_name: cloudops-backend
+    read_only: true
+
     ports:
       - "8000:8000"
+
     environment:
+      HOME: /home/app
       AWS_DEFAULT_REGION: ap-south-1
       AWS_REGION: ap-south-1
       AWS_PROFILE: cloudops-dashboard
-      AWS_CONFIG_FILE: /root/.aws/config
+      AWS_CONFIG_FILE: /home/app/.aws/config
       AWS_EC2_METADATA_DISABLED: "true"
+
     volumes:
-      - ./.docker/.aws:/root/.aws:ro
-      - ./.docker/.aws/sso/cache:/root/.aws/sso/cache:rw
-      - ./.docker/.aws/cli/cache:/root/.aws/cli/cache:rw
+      - ./.docker/.aws:/home/app/.aws:ro
+      - ./.docker/.aws/sso/cache:/home/app/.aws/sso/cache:rw
+
+    tmpfs:
+      - /tmp:uid=10001,gid=10001,mode=1777
+      - /home/app/.aws/cli/cache:uid=10001,gid=10001,mode=0700
+
     restart: unless-stopped
