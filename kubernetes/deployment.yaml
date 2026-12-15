@@ -48,7 +48,10 @@ spec:
               import shutil
               from pathlib import Path
 
-              work = Path("/work")
+              work = Path("/work/app-aws")
+              work.mkdir(mode=0o700, parents=True, exist_ok=True)
+              os.chmod(work, 0o700)
+
               cache = work / "sso" / "cache"
               cli_cache = work / "cli" / "cache"
 
@@ -176,6 +179,7 @@ spec:
           volumeMounts:
             - name: aws-work
               mountPath: /home/app/.aws
+              subPath: app-aws
 
             - name: tmp
               mountPath: /tmp
