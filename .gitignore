@@ -66,6 +66,7 @@ AWS.txt
 
 # Local Docker image archives (preserve locally, exclude from Git)
 /.docker/*.tar
+/cloudops-dashboard-backend-1.0.tar
 
 # Temporary Docker transfer test file
 /.docker/transfer-test.txt
