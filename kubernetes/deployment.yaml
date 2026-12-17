@@ -152,6 +152,7 @@ spec:
               path: /health
               port: http
             periodSeconds: 5
+            timeoutSeconds: 3
             failureThreshold: 30
 
           readinessProbe:
@@ -159,6 +160,7 @@ spec:
               path: /health
               port: http
             periodSeconds: 5
+            timeoutSeconds: 3
             failureThreshold: 3
 
           livenessProbe:
@@ -166,6 +168,7 @@ spec:
               path: /health
               port: http
             periodSeconds: 10
+            timeoutSeconds: 3
             failureThreshold: 3
 
           resources:
